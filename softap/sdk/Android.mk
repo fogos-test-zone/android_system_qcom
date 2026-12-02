@@ -2,6 +2,7 @@
 
 LOCAL_PATH := $(call my-dir)
 
+ifneq ($(TARGET_PRODUCT),aospa_fogos)
 include $(CLEAR_VARS)
 
 LOCAL_C_INCLUDES := $(TOP)/hardware/libhardware_legacy/wifi $(TOP)/external/libnl/include $(TOP)/external/wpa_supplicant_8/wpa_supplicant/src/drivers
@@ -67,6 +68,7 @@ LOCAL_SHARED_LIBRARIES := libnetutils libutils libbinder libcutils libhardware_l
 LOCAL_HEADER_LIBRARIES := libcutils_headers
 
 include $(BUILD_SHARED_LIBRARY)
+endif
 
 include $(CLEAR_VARS)
 LOCAL_MODULE := libqsap_headers
